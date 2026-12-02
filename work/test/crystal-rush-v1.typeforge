@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "Crystal Rush",
+  "scene": "paper",
+  "layers": [
+    {
+      "id": "lewfaukl5",
+      "text": "CRYSTAL",
+      "font": "Block",
+      "material": "neon",
+      "colors": [
+        "#ecffff",
+        "#65eaff",
+        "#137cc6",
+        "#262a92"
+      ],
+      "x": 587,
+      "y": 380,
+      "width": 866,
+      "rot": -4,
+      "depth": 42,
+      "glow": 14,
+      "reflection": 83,
+      "slant": -8,
+      "warp": "arch",
+      "visible": true,
+      "profile": "chisel",
+      "bevelWidth": 8,
+      "backing": "stacked",
+      "edgeColor": "#582d91"
+    },
+    {
+      "id": "ljdpe9a77",
+      "text": "Rush",
+      "font": "RoundDisplay",
+      "material": "gold",
+      "colors": [
+        "#fff4b3",
+        "#ffb727",
+        "#b9430c",
+        "#ffcb4b"
+      ],
+      "x": 636,
+      "y": 511,
+      "width": 540,
+      "rot": -7,
+      "depth": 32,
+      "glow": 6,
+      "reflection": 65,
+      "slant": -5,
+      "warp": "straight",
+      "visible": true,
+      "profile": "round",
+      "bevelWidth": 7,
+      "backing": "stacked",
+      "edgeColor": "#a72755"
+    }
+  ],
+  "selected": "lewfaukl5",
+  "light": {
+    "angle": -128,
+    "shadow": 82,
+    "occlusion": 75
+  }
+}

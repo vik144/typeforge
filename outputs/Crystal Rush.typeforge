@@ -1,0 +1,197 @@
+{
+  "version": 2,
+  "name": "Crystal Rush",
+  "scene": "paper",
+  "bg": "#20222b",
+  "light": {
+    "angle": -128,
+    "shadow": 82,
+    "occlusion": 75,
+    "elevation": 46,
+    "key": 70,
+    "fill": 40,
+    "rim": 60,
+    "keyColor": "#fff1dc",
+    "rimColor": "#cdb8ff"
+  },
+  "camera": {
+    "yaw": -14,
+    "pitch": -9,
+    "fov": 28
+  },
+  "env": {
+    "preset": "softbox",
+    "turn": 0,
+    "level": 100,
+    "dome": 60,
+    "grade": 50,
+    "gloss": 45
+  },
+  "fx": {
+    "glowAmount": 45,
+    "glowSize": 55,
+    "glowTint": 40,
+    "glowColor": "#7a5cff"
+  },
+  "layers": [
+    {
+      "id": "lcrystal01",
+      "kind": "text",
+      "text": "CRYSTAL",
+      "font": "Block",
+      "x": 587,
+      "y": 380,
+      "width": 866,
+      "rot": -4,
+      "stack": [
+        {
+          "offset": 0,
+          "depth": 22,
+          "bevel": 7,
+          "profile": "round",
+          "front": {
+            "id": "sapphire",
+            "color": "#18c4ff",
+            "metal": 55,
+            "rough": 22,
+            "texture": "none",
+            "grain": 0
+          },
+          "bevelMat": {
+            "id": "chrome",
+            "color": "#c8f6ff",
+            "metal": 100,
+            "rough": 8,
+            "texture": "none",
+            "grain": 0
+          },
+          "side": {
+            "id": "sapphire",
+            "color": "#1560d8",
+            "metal": 55,
+            "rough": 30,
+            "texture": "none",
+            "grain": 0
+          }
+        },
+        {
+          "offset": 5,
+          "depth": 9,
+          "bevel": 2,
+          "profile": "round",
+          "front": {
+            "id": "onyx",
+            "color": "#1b1763",
+            "metal": 100,
+            "rough": 14,
+            "texture": "none",
+            "grain": 0
+          }
+        },
+        {
+          "offset": 10,
+          "depth": 9,
+          "bevel": 3,
+          "profile": "round",
+          "front": {
+            "id": "anodized",
+            "color": "#6a4dff",
+            "metal": 100,
+            "rough": 22,
+            "texture": "none",
+            "grain": 0
+          }
+        }
+      ],
+      "glow": 0,
+      "glowColor": "",
+      "flare": 0,
+      "slant": -8,
+      "warp": "arch",
+      "lift": 0,
+      "tiltX": 0,
+      "tiltY": 0,
+      "visible": true
+    },
+    {
+      "id": "lrush0001",
+      "kind": "text",
+      "text": "Rush",
+      "font": "RoundDisplay",
+      "x": 636,
+      "y": 511,
+      "width": 540,
+      "rot": -7,
+      "stack": [
+        {
+          "offset": 0,
+          "depth": 18,
+          "bevel": 7,
+          "profile": "round",
+          "front": {
+            "id": "gold",
+            "color": "#ffbe2e",
+            "metal": 100,
+            "rough": 18,
+            "texture": "none",
+            "grain": 0
+          },
+          "bevelMat": {
+            "id": "gold",
+            "color": "#fff0b0",
+            "metal": 100,
+            "rough": 8,
+            "texture": "none",
+            "grain": 0
+          },
+          "side": {
+            "id": "bronze",
+            "color": "#d2601a",
+            "metal": 100,
+            "rough": 36,
+            "texture": "none",
+            "grain": 0
+          }
+        },
+        {
+          "offset": 5,
+          "depth": 8,
+          "bevel": 2,
+          "profile": "round",
+          "front": {
+            "id": "onyx",
+            "color": "#6a0f3c",
+            "metal": 100,
+            "rough": 14,
+            "texture": "none",
+            "grain": 0
+          }
+        },
+        {
+          "offset": 10,
+          "depth": 8,
+          "bevel": 3,
+          "profile": "round",
+          "front": {
+            "id": "candy",
+            "color": "#ff4f9a",
+            "metal": 0,
+            "rough": 20,
+            "texture": "none",
+            "grain": 0
+          }
+        }
+      ],
+      "glow": 0,
+      "glowColor": "",
+      "flare": 0,
+      "slant": -5,
+      "warp": "straight",
+      "lift": 0,
+      "tiltX": 0,
+      "tiltY": 0,
+      "visible": true
+    }
+  ],
+  "selected": "lcrystal01"
+}

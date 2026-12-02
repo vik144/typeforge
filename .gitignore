@@ -1,0 +1,23 @@
+node_modules/
+.DS_Store
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+.codex/
+.claude/launch.json
+.claude/settings.local.json
+
+# Reference images by other artists stay local (see AGENTS.md)
+benchmark/
+*.new.png
+
+# Personal notes and scratch
+MATCAP-PLAN.md
+Nova Drive-errors.png
+work/reference-review.png
+outputs/Good.png
+outputs/Good.typeforge
+outputs/agent-trial/

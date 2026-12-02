@@ -1,0 +1,778 @@
+{
+ "name": "Chrome gauge",
+ "scene": "spot",
+ "bg": "#18233a",
+ "camera": {
+  "yaw": 0,
+  "pitch": 7,
+  "fov": 20
+ },
+ "light": {
+  "angle": -100,
+  "elevation": 58,
+  "key": 90,
+  "fill": 50,
+  "rim": 45,
+  "rimColor": "#6fb6ff",
+  "keyColor": "#f4f8ff",
+  "shadow": 70,
+  "soft": 45,
+  "occlusion": 70
+ },
+ "env": {
+  "preset": "softbox",
+  "level": 150,
+  "grade": 25,
+  "gloss": 40
+ },
+ "fx": {
+  "glowAmount": 30,
+  "glowSize": 60,
+  "glowColor": "#2f7dff",
+  "glowTint": 60,
+  "bloomAmount": 55,
+  "bloomThreshold": 62,
+  "bloomRadius": 40,
+  "glints": 0,
+  "vignette": 45,
+  "contrast": 12,
+  "saturation": 10
+ },
+ "materials": {
+  "bezel": {
+   "id": "steel",
+   "color": "#aab6cc",
+   "rough": 40,
+   "texture": "brushed",
+   "grain": 55,
+   "look": {
+    "glsl": [
+     "float w = fbm( pos.xy / 60.0 ) * 0.7 + fbm( pos.xy / 9.0 ) * 0.3;",
+     "col *= 0.84 + 0.36 * w;",
+     "col = mix( col, col * vec3( 0.88, 0.95, 1.08 ), 0.5 );"
+    ]
+   }
+  },
+  "trim": {
+   "id": "steel",
+   "color": "#d5deec",
+   "rough": 20,
+   "look": {
+    "glsl": [
+     "float w = fbm( pos.xy / 60.0 ) * 0.7 + fbm( pos.xy / 9.0 ) * 0.3;",
+     "col *= 0.84 + 0.36 * w;",
+     "col = mix( col, col * vec3( 0.88, 0.95, 1.08 ), 0.5 );"
+    ]
+   }
+  },
+  "lip": {
+   "id": "onyx",
+   "color": "#0c1018",
+   "rough": 18
+  },
+  "body": {
+   "id": "gunmetal",
+   "color": "#66738c",
+   "fade": "#39445a",
+   "rough": 48,
+   "texture": "brushed",
+   "grain": 40,
+   "look": {
+    "glsl": [
+     "float w = fbm( pos.xy / 60.0 ) * 0.7 + fbm( pos.xy / 9.0 ) * 0.3;",
+     "col *= 0.84 + 0.36 * w;",
+     "col = mix( col, col * vec3( 0.88, 0.95, 1.08 ), 0.5 );"
+    ]
+   }
+  },
+  "speedo": {
+   "id": "onyx",
+   "color": "#04070c",
+   "rough": 42,
+   "look": {
+    "coat": 0,
+    "reflect": 0.3,
+    "glsl": [
+     "float r = length( p ); float a = atan( p.y, p.x );",
+     "float aa = a < -1.5708 ? a + 6.2832 : a;",
+     "float t = ( 3.927 - aa ) / 4.7124;",
+     "float sweep = step( 0.0, t ) * step( t, 1.0 );",
+     "col = mix( vec3( 0.002, 0.004, 0.009 ), vec3( 0.012, 0.024, 0.045 ), smoothstep( 1.0, 0.0, r ) );",
+     "col += vec3( 0.03, 0.045, 0.07 ) * smoothstep( 0.25, 1.0, p.y ) * smoothstep( 1.0, 0.55, r );",
+     "float minor = smoothstep( 0.007, 0.002, abs( fract( t * 50.0 + 0.5 ) - 0.5 ) / 50.0 * 4.7124 * r ) * step( 0.71, r ) * step( r, 0.76 );",
+     "float major = smoothstep( 0.010, 0.004, abs( fract( t * 10.0 + 0.5 ) - 0.5 ) / 10.0 * 4.7124 * r ) * step( 0.68, r ) * step( r, 0.77 );",
+     "glow += vec3( 0.45, 0.72, 1.0 ) * ( minor * 0.45 + major ) * sweep;",
+     "float band = smoothstep( 0.80, 0.81, r ) * smoothstep( 0.87, 0.86, r );",
+     "glow += vec3( 0.08, 0.22, 0.45 ) * band * sweep * 0.5;",
+     "glow += vec3( 0.15, 1.0, 0.32 ) * band * smoothstep( 0.38, 0.75, t ) * step( t, 0.75 ) * 1.6;",
+     "float na = 3.927 - 0.75 * 4.7124; vec2 nd = vec2( cos( na ), sin( na ) );",
+     "float along = dot( p, nd ); float perp = abs( p.x * nd.y - p.y * nd.x );",
+     "glow += vec3( 0.25, 0.45, 1.0 ) * smoothstep( 0.016, 0.004, perp ) * smoothstep( 0.30, 0.50, along ) * step( along, 0.78 ) * 1.6;",
+     "float h = 0.05 + 0.22 * hash( vec2( floor( p.x * 42.0 ), 3.0 ) );",
+     "float bar = step( abs( fract( p.x * 42.0 ) - 0.5 ), 0.17 ) * step( -0.72, p.y ) * step( p.y, -0.72 + h * 0.7 ) * step( abs( p.x - 0.05 ), 0.38 );",
+     "glow += vec3( 0.12, 0.55, 1.0 ) * bar * 0.9;",
+     "float ring = smoothstep( 0.012, 0.0, abs( r - 0.895 ) );",
+     "glow += vec3( 0.1, 0.5, 1.0 ) * ring * 0.5;"
+    ]
+   }
+  },
+  "temp": {
+   "id": "onyx",
+   "color": "#04070c",
+   "rough": 42,
+   "look": {
+    "coat": 0,
+    "reflect": 0.3,
+    "glsl": [
+     "float r = length( p ); float a = atan( p.y, p.x );",
+     "float aa = a < -1.5708 ? a + 6.2832 : a;",
+     "float t = ( 3.927 - aa ) / 4.7124;",
+     "float sweep = step( 0.0, t ) * step( t, 1.0 );",
+     "col = mix( vec3( 0.002, 0.004, 0.009 ), vec3( 0.012, 0.024, 0.045 ), smoothstep( 1.0, 0.0, r ) );",
+     "col += vec3( 0.03, 0.045, 0.07 ) * smoothstep( 0.25, 1.0, p.y ) * smoothstep( 1.0, 0.55, r );",
+     "float cx = -0.02 - p.y * p.y * 0.22;",
+     "float column = step( abs( p.x - cx ), 0.13 ) * step( abs( p.y ), 0.70 );",
+     "float seg = step( abs( fract( p.y * 9.0 ) - 0.5 ), 0.30 );",
+     "float lit = step( abs( floor( p.y * 9.0 ) ), 0.5 );",
+     "glow += mix( vec3( 0.05, 0.14, 0.2 ), vec3( 0.2, 1.0, 0.5 ) * 1.6, lit ) * seg * column;",
+     "glow += vec3( 0.1, 0.5, 1.0 ) * smoothstep( 0.014, 0.0, abs( r - 0.88 ) ) * 0.4;"
+    ]
+   }
+  },
+  "energy": {
+   "id": "onyx",
+   "color": "#04070c",
+   "rough": 42,
+   "look": {
+    "coat": 0,
+    "reflect": 0.3,
+    "glsl": [
+     "float r = length( p ); float a = atan( p.y, p.x );",
+     "float aa = a < -1.5708 ? a + 6.2832 : a;",
+     "float t = ( 3.927 - aa ) / 4.7124;",
+     "float sweep = step( 0.0, t ) * step( t, 1.0 );",
+     "col = mix( vec3( 0.002, 0.004, 0.009 ), vec3( 0.012, 0.024, 0.045 ), smoothstep( 1.0, 0.0, r ) );",
+     "col += vec3( 0.03, 0.045, 0.07 ) * smoothstep( 0.25, 1.0, p.y ) * smoothstep( 1.0, 0.55, r );",
+     "float cx = 0.02 + p.y * p.y * 0.22;",
+     "float column = step( abs( p.x - cx ), 0.13 ) * step( abs( p.y ), 0.70 );",
+     "float seg = step( abs( fract( p.y * 9.0 ) - 0.5 ), 0.30 );",
+     "float lit = step( p.y, 0.33 );",
+     "glow += mix( vec3( 0.04, 0.10, 0.2 ), vec3( 0.15, 0.6, 1.0 ) * 1.4, lit ) * seg * column;",
+     "glow += vec3( 0.1, 0.5, 1.0 ) * smoothstep( 0.014, 0.0, abs( r - 0.88 ) ) * 0.4;"
+    ]
+   }
+  },
+  "core": {
+   "id": "sapphire",
+   "color": "#0b2f8a",
+   "look": {
+    "coat": 1,
+    "glsl": [
+     "float r = length( p );",
+     "col = mix( vec3( 0.02, 0.2, 0.75 ), vec3( 0.0, 0.02, 0.12 ), smoothstep( 0.1, 1.0, r ) );",
+     "glow += vec3( 0.1, 0.45, 1.0 ) * smoothstep( 0.9, 0.0, r ) * 0.9;",
+     "glow += vec3( 0.2, 0.7, 1.0 ) * smoothstep( 0.03, 0.0, abs( r - 0.9 ) ) * 0.8;"
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "id": "yoke",
+   "svg": "<svg viewBox='0 0 740 300'><path fill-rule='evenodd' d='M0 0 L740 0 L730 80 Q570 130 505 250 Q370 330 235 250 Q170 130 10 80 Z'/></svg>",
+   "x": 600,
+   "y": 668,
+   "width": 720,
+   "grounded": true,
+   "lift": 0,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 12,
+     "bevel": 9,
+     "profile": "chisel",
+     "front": "body"
+    },
+    {
+     "offset": 6,
+     "depth": 5,
+     "bevel": 4,
+     "profile": "round",
+     "front": "trim"
+    },
+    {
+     "offset": 12,
+     "depth": 3,
+     "bevel": 3,
+     "profile": "round",
+     "front": "lip"
+    }
+   ]
+  },
+  {
+   "id": "wing-left",
+   "svg": "<svg viewBox='0 0 270 380'><path fill-rule='evenodd' d='M0 190 L62 88 L190 0 L270 0 L270 380 L190 380 L62 292 Z'/></svg>",
+   "x": 165,
+   "y": 405,
+   "width": 270,
+   "grounded": true,
+   "lift": 3,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 12,
+     "bevel": 9,
+     "profile": "chisel",
+     "front": "body"
+    },
+    {
+     "offset": 6,
+     "depth": 5,
+     "bevel": 4,
+     "profile": "round",
+     "front": "trim"
+    },
+    {
+     "offset": 12,
+     "depth": 3,
+     "bevel": 3,
+     "profile": "round",
+     "front": "lip"
+    }
+   ]
+  },
+  {
+   "id": "wing-right",
+   "svg": "<svg viewBox='0 0 270 380'><path fill-rule='evenodd' d='M270 190 L208 88 L80 0 L0 0 L0 380 L80 380 L208 292 Z'/></svg>",
+   "x": 1035,
+   "y": 405,
+   "width": 270,
+   "grounded": true,
+   "lift": 3,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 12,
+     "bevel": 9,
+     "profile": "chisel",
+     "front": "body"
+    },
+    {
+     "offset": 6,
+     "depth": 5,
+     "bevel": 4,
+     "profile": "round",
+     "front": "trim"
+    },
+    {
+     "offset": 12,
+     "depth": 3,
+     "bevel": 3,
+     "profile": "round",
+     "front": "lip"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "svg": "<svg viewBox='0 0 50 40'><path fill-rule='evenodd' d='M0 20 L20 0 L29 0 L9 20 L29 40 L20 40 Z M21 20 L41 0 L50 0 L30 20 L50 40 L41 40 Z'/></svg>",
+   "x": 84,
+   "y": 405,
+   "width": 60,
+   "grounded": true,
+   "lift": 22,
+   "glow": 45,
+   "glowColor": "#58b8ff",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#6fc4ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "svg": "<svg viewBox='0 0 50 40'><path fill-rule='evenodd' d='M50 20 L30 0 L21 0 L41 20 L21 40 L30 40 Z M29 20 L9 0 L0 0 L20 20 L0 40 L9 40 Z'/></svg>",
+   "x": 1116,
+   "y": 405,
+   "width": 60,
+   "grounded": true,
+   "lift": 22,
+   "glow": 45,
+   "glowColor": "#58b8ff",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#6fc4ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "temp-screen",
+   "svg": "<svg viewBox='0 0 200 200'><path fill-rule='evenodd' d='M0,100 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0 Z'/></svg>",
+   "x": 335,
+   "y": 405,
+   "width": 332,
+   "grounded": true,
+   "lift": 30,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 2,
+     "bevel": 0,
+     "front": "temp"
+    }
+   ]
+  },
+  {
+   "id": "temp-bezel",
+   "svg": "<svg viewBox='0 0 200 200'><path fill-rule='evenodd' d='M0,100 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0 Z M15.78947368421052,100 a84.21052631578948,84.21052631578948 0 1,0 168.42105263157896,0 a84.21052631578948,84.21052631578948 0 1,0 -168.42105263157896,0 Z'/></svg>",
+   "x": 335,
+   "y": 405,
+   "width": 380,
+   "grounded": true,
+   "lift": 30,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 22,
+     "bevel": 13,
+     "profile": "round",
+     "front": "bezel",
+     "bevelMat": "bezel",
+     "side": "lip"
+    },
+    {
+     "offset": 7,
+     "depth": 11,
+     "bevel": 3,
+     "profile": "chisel",
+     "front": "lip"
+    },
+    {
+     "offset": 15,
+     "depth": 7.699999999999999,
+     "bevel": 7,
+     "profile": "round",
+     "front": "trim"
+    },
+    {
+     "offset": 30,
+     "depth": 6,
+     "bevel": 5,
+     "profile": "chisel",
+     "front": "body"
+    },
+    {
+     "offset": 36,
+     "depth": 3,
+     "bevel": 3,
+     "profile": "round",
+     "front": "lip"
+    }
+   ]
+  },
+  {
+   "id": "energy-screen",
+   "svg": "<svg viewBox='0 0 200 200'><path fill-rule='evenodd' d='M0,100 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0 Z'/></svg>",
+   "x": 865,
+   "y": 405,
+   "width": 332,
+   "grounded": true,
+   "lift": 30,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 2,
+     "bevel": 0,
+     "front": "energy"
+    }
+   ]
+  },
+  {
+   "id": "energy-bezel",
+   "svg": "<svg viewBox='0 0 200 200'><path fill-rule='evenodd' d='M0,100 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0 Z M15.78947368421052,100 a84.21052631578948,84.21052631578948 0 1,0 168.42105263157896,0 a84.21052631578948,84.21052631578948 0 1,0 -168.42105263157896,0 Z'/></svg>",
+   "x": 865,
+   "y": 405,
+   "width": 380,
+   "grounded": true,
+   "lift": 30,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 22,
+     "bevel": 13,
+     "profile": "round",
+     "front": "bezel",
+     "bevelMat": "bezel",
+     "side": "lip"
+    },
+    {
+     "offset": 7,
+     "depth": 11,
+     "bevel": 3,
+     "profile": "chisel",
+     "front": "lip"
+    },
+    {
+     "offset": 15,
+     "depth": 7.699999999999999,
+     "bevel": 7,
+     "profile": "round",
+     "front": "trim"
+    },
+    {
+     "offset": 30,
+     "depth": 6,
+     "bevel": 5,
+     "profile": "chisel",
+     "front": "body"
+    },
+    {
+     "offset": 36,
+     "depth": 3,
+     "bevel": 3,
+     "profile": "round",
+     "front": "lip"
+    }
+   ]
+  },
+  {
+   "id": "temp-label",
+   "text": "TEMP",
+   "font": "Condensed",
+   "x": 250,
+   "y": 388,
+   "width": 70,
+   "grounded": true,
+   "lift": 33,
+   "glow": 40,
+   "glowColor": "#56f0b0",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#56f0b0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "temp-value",
+   "text": "OK",
+   "font": "Condensed",
+   "x": 250,
+   "y": 432,
+   "width": 62,
+   "grounded": true,
+   "lift": 33,
+   "glow": 55,
+   "glowColor": "#56f0b0",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#56f0b0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "energy-label",
+   "text": "ENERGY",
+   "font": "Condensed",
+   "x": 952,
+   "y": 388,
+   "width": 92,
+   "grounded": true,
+   "lift": 33,
+   "glow": 40,
+   "glowColor": "#58b8ff",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#58b8ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "energy-value",
+   "text": "71%",
+   "font": "Condensed",
+   "x": 952,
+   "y": 434,
+   "width": 80,
+   "grounded": true,
+   "lift": 33,
+   "glow": 55,
+   "glowColor": "#58b8ff",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#58b8ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pod-core",
+   "svg": "<svg viewBox='0 0 200 144'><path fill-rule='evenodd' d='M0,72 a100,72 0 1,0 200,0 a100,72 0 1,0 -200,0 Z'/></svg>",
+   "x": 600,
+   "y": 742,
+   "width": 176,
+   "grounded": true,
+   "lift": 30,
+   "glow": 80,
+   "glowColor": "#2f8dff",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 2,
+     "bevel": 0,
+     "front": "core"
+    }
+   ]
+  },
+  {
+   "id": "pod-bezel",
+   "svg": "<svg viewBox='0 0 200 148'><path fill-rule='evenodd' d='M0,74 a100,74 0 1,0 200,0 a100,74 0 1,0 -200,0 Z M20,74 a80,59.2 0 1,0 160,0 a80,59.2 0 1,0 -160,0 Z'/></svg>",
+   "x": 600,
+   "y": 742,
+   "width": 220,
+   "grounded": true,
+   "lift": 30,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 20,
+     "bevel": 12,
+     "profile": "round",
+     "front": {
+      "id": "sapphire",
+      "color": "#3558a8",
+      "rough": 42,
+      "look": {
+       "glsl": [
+        "float w = fbm( pos.xy / 60.0 ) * 0.7 + fbm( pos.xy / 9.0 ) * 0.3;",
+        "col *= 0.84 + 0.36 * w;",
+        "col = mix( col, col * vec3( 0.88, 0.95, 1.08 ), 0.5 );"
+       ]
+      }
+     },
+     "side": "lip"
+    },
+    {
+     "offset": 9,
+     "depth": 10,
+     "bevel": 6,
+     "profile": "round",
+     "front": "trim"
+    }
+   ]
+  },
+  {
+   "id": "pod-mark",
+   "svg": "<svg viewBox='0 0 100 130'><path fill-rule='evenodd' d='M50 0 C62 30 92 52 92 86 C92 112 73 130 50 130 C27 130 8 112 8 86 C8 52 38 30 50 0 Z M50 52 C42 68 30 78 30 92 C30 104 39 112 50 112 C61 112 70 104 70 92 C70 78 58 68 50 52 Z'/></svg>",
+   "x": 600,
+   "y": 738,
+   "width": 60,
+   "grounded": true,
+   "lift": 34,
+   "glow": 70,
+   "glowColor": "#7fe0ff",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 3,
+     "bevel": 1,
+     "front": {
+      "id": "neon",
+      "color": "#7fe6ff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "speedo-screen",
+   "svg": "<svg viewBox='0 0 200 200'><path fill-rule='evenodd' d='M0,100 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0 Z'/></svg>",
+   "x": 600,
+   "y": 385,
+   "width": 420,
+   "grounded": true,
+   "lift": 72,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 2,
+     "bevel": 0,
+     "front": "speedo"
+    }
+   ]
+  },
+  {
+   "id": "speedo-bezel",
+   "svg": "<svg viewBox='0 0 200 200'><path fill-rule='evenodd' d='M0,100 a100,100 0 1,0 200,0 a100,100 0 1,0 -200,0 Z M15,100 a85,85 0 1,0 170,0 a85,85 0 1,0 -170,0 Z'/></svg>",
+   "x": 600,
+   "y": 385,
+   "width": 480,
+   "grounded": true,
+   "lift": 72,
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 26,
+     "bevel": 13,
+     "profile": "round",
+     "front": "bezel",
+     "bevelMat": "bezel",
+     "side": "lip"
+    },
+    {
+     "offset": 7,
+     "depth": 13,
+     "bevel": 3,
+     "profile": "chisel",
+     "front": "lip"
+    },
+    {
+     "offset": 15,
+     "depth": 9.1,
+     "bevel": 7,
+     "profile": "round",
+     "front": "trim"
+    },
+    {
+     "offset": 30,
+     "depth": 6,
+     "bevel": 5,
+     "profile": "chisel",
+     "front": "body"
+    },
+    {
+     "offset": 36,
+     "depth": 3,
+     "bevel": 3,
+     "profile": "round",
+     "front": "lip"
+    }
+   ]
+  },
+  {
+   "id": "warn",
+   "text": "WARNING!",
+   "font": "Condensed",
+   "x": 600,
+   "y": 268,
+   "width": 96,
+   "grounded": true,
+   "lift": 75,
+   "glow": 45,
+   "glowColor": "#ff4a3d",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#ff4a3d"
+     }
+    }
+   ]
+  },
+  {
+   "id": "slow",
+   "text": "SLOW DOWN",
+   "font": "Condensed",
+   "x": 600,
+   "y": 300,
+   "width": 132,
+   "grounded": true,
+   "lift": 75,
+   "glow": 45,
+   "glowColor": "#ff4a3d",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#ff4a3d"
+     }
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "text": "75",
+   "font": "Condensed",
+   "x": 600,
+   "y": 382,
+   "width": 132,
+   "grounded": true,
+   "lift": 75,
+   "glow": 70,
+   "glowColor": "#4dff7a",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#4dff7a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "unit",
+   "text": "MPH",
+   "font": "Condensed",
+   "x": 600,
+   "y": 466,
+   "width": 100,
+   "grounded": true,
+   "lift": 75,
+   "glow": 55,
+   "glowColor": "#4dff7a",
+   "stack": [
+    {
+     "offset": 0,
+     "depth": 1,
+     "bevel": 0,
+     "front": {
+      "id": "neon",
+      "color": "#4dff7a"
+     }
+    }
+   ]
+  }
+ ]
+}
