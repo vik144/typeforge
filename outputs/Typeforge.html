@@ -20,6 +20,7 @@ header{height:61px;display:flex;align-items:center;border-bottom:1px solid var(-
 .stacklist{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}.stackrow{display:flex;align-items:center;gap:9px;height:31px;padding:0 9px;border:1px solid var(--line);border-radius:5px;color:#c7c3d1;font-size:11.5px;text-align:left}.stackrow.sel{background:#342d41;border-color:#6a5584;color:#efe5ff}.shapeicon{padding:14px;background:#27272c}
 .map-group{border-top:1px solid var(--line);padding:10px 0}.map-group:first-of-type{margin-top:14px}.map-group summary{cursor:pointer;font-weight:600;font-size:12px}.map-group .slider:last-child{margin-bottom:5px}.import-map{margin-top:14px}
 .map-actions,.mod-bar{display:flex;align-items:center;gap:4px}.map-actions{justify-content:space-between}.map-btn{color:var(--violet);font-size:11px;padding:5px 2px}.group-reset{margin-top:9px}.mod-card{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px;margin:8px 0}.mod-bar b{font-size:11px}.mod-bar .icon{width:22px;height:23px}.mod-bar .ic{width:13px;height:13px}.map-group summary:focus-visible{outline:2px solid var(--violet)}
+.remixchip{display:inline-flex;align-items:center;gap:7px;height:31px;padding:0 13px 0 11px;border-radius:16px;background:linear-gradient(100deg,#2c2442,#3b2654 60%,#2a2f4f);border:1px solid #5d4c8c;color:#e8dfff;font-size:12px;font-weight:600;white-space:nowrap}.remixchip:hover:not(:disabled){background:linear-gradient(100deg,#362c52,#4a2f68 60%,#333a60);border-color:#7a66b4}.remixchip .ic{width:15px;height:15px;color:#c8b4ff}.modal.wide{width:min(540px,100%)}.remixlead{margin:0 0 12px;color:var(--muted);line-height:1.55;font-size:12.5px}.remixlead a{color:var(--violet)}.modal .remixprompt{height:190px;padding:10px 11px;line-height:1.5;resize:vertical;font-family:"SFMono-Regular",Consolas,monospace;font-size:11.5px;color:#e6e2ee}.remixacts{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:14px}.modal .remixacts .primary{width:auto;margin:0;height:35px;flex:none}.ghostlink{white-space:nowrap}.ghostlink{display:inline-flex;align-items:center;gap:8px;height:35px;padding:0 13px;border-radius:7px;border:1px solid #4a4652;color:#e2dfe8;text-decoration:none;font-weight:550}.ghostlink:hover{background:#ffffff0c}.footlink{font-size:inherit;color:#bbb5c4;text-decoration:none}.footlink:hover{color:var(--white)}@media(max-width:950px){.remixchip span{display:none}.remixchip{padding:0 8px}}
 </style><script type="text/plain" id="licenses">barlowcondensed
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
@@ -1131,9 +1132,9 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 </script></head><body>
-<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#8f6ee6" d="M2 7.5 13 1h13l4 5.4-10 6-5 16L5 31l3-17z"/><path fill="#d8c6ff" d="m3 8 11-6h13l-5 6h-7l-1.5 4.2h7l-4.3 5.6h-4.4L8 29l-5-3.1 4.9-17.8z"/><path fill="#8464c3" d="m15 8 7 0 5-6 3 4-6.5 7-10 .1z"/></svg>Typeforge</div><span class="vline"></span><button id="proj" class="project"></button><div class="saved"><i></i><span id="saveStatus">Saved locally</span></div><span class="grow"></span><div class="actions headundo"><button class="icon" id="undo" title="Undo (⌘Z)"></button><button class="icon" id="redo" title="Redo (⇧⌘Z)"></button></div><span class="vline headersplit"></span><button id="export" class="primary"></button></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#8f6ee6" d="M2 7.5 13 1h13l4 5.4-10 6-5 16L5 31l3-17z"/><path fill="#d8c6ff" d="m3 8 11-6h13l-5 6h-7l-1.5 4.2h7l-4.3 5.6h-4.4L8 29l-5-3.1 4.9-17.8z"/><path fill="#8464c3" d="m15 8 7 0 5-6 3 4-6.5 7-10 .1z"/></svg>Typeforge</div><span class="vline"></span><button id="proj" class="project"></button><div class="saved"><i></i><span id="saveStatus">Saved locally</span></div><span class="grow"></span><button id="remix" class="remixchip" title="Remix Typeforge with an AI coding agent"></button><span class="vline headersplit"></span><div class="actions headundo"><button class="icon" id="undo" title="Undo (⌘Z)"></button><button class="icon" id="redo" title="Redo (⇧⌘Z)"></button></div><span class="vline headersplit"></span><button id="export" class="primary"></button></header>
 <div class="shell"><nav class="rail" id="rail" aria-label="Editor tools"></nav><aside id="library" class="lib"></aside><main class="workspace"><div class="workbar"><span data-icon="frame"></span>Artboard <span class="grow"></span><span class="docdim mono" id="dim"></span><button class="icon mobileonly" id="mobileinsp" title="Inspector"></button></div><div class="stage" id="stage"><div class="artarea" id="area"><div class="paper" id="paper"><canvas id="canvas" aria-label="Text artwork. Drag lettering to move it. Double-click to edit."></canvas></div></div><div class="toolbar" id="toolbar"></div></div><section class="layers"><div class="layerhead"><span data-icon="layers"></span>Layers <span class="badge" id="nLayers"></span><span class="grow"></span><button class="icon" id="addLayer" title="Add text layer"></button><button class="icon" id="layerMore" title="Layer actions"></button></div><div class="layerslist" id="layers"></div></section></main><aside class="inspector" id="inspector"></aside></div>
-<footer class="footer"><span class="live"><i></i> Studio ready</span><span class="grow"></span><span id="footerInfo"></span><span class="vline" style="height:12px"></span><button id="helpfoot">Keyboard shortcuts</button></footer><input id="openProject" type="file" accept=".typeforge,.json" hidden><div id="overlay"></div>
+<footer class="footer"><span class="live"><i></i> Studio ready</span><span class="grow"></span><span id="footerInfo"></span><span class="vline" style="height:12px"></span><button id="helpfoot">Keyboard shortcuts</button><span class="vline" style="height:12px"></span><a id="ghfoot" class="footlink" href="https://github.com/vik144/typeforge" target="_blank" rel="noopener">Open source on GitHub</a></footer><input id="openProject" type="file" accept=".typeforge,.json" hidden><div id="overlay"></div>
 <script>
 const crystalRushProject={
   "version": 2,
@@ -17606,6 +17607,9 @@ const icons = {
   reset: '<path d="M3 9a9 9 0 1 1 1 9M3 4v6h6"/>',
   orbit: '<circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>',
   shape: '<path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/>',
+  sparkle: '<path d="M11 3.5 12.9 9l5.6 2-5.6 2L11 18.5 9.1 13 3.5 11l5.6-2zM19 3v4M17 5h4"/>',
+  fork: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v1.5A3.5 3.5 0 0 0 9.5 12h5A3.5 3.5 0 0 0 18 8.5V7M12 12v5"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
 };
 function ic(k) {
   return (
@@ -19386,6 +19390,36 @@ function help() {
       "</div>",
   );
 }
+const repoUrl = "https://github.com/vik144/typeforge";
+const remixPrompt =
+  "Fork " + repoUrl + " and help me remix Typeforge, an open-source (MIT) 3D lettering studio that builds to a single offline HTML file.\n\n" +
+  "1. Clone the repo. Read AGENTS.md first: it maps the source files, the build order and the rules for safe changes. AGENT-GUIDE.md documents the project format.\n" +
+  "2. Make changes in work/ only. Never edit outputs/Typeforge.html by hand.\n" +
+  "3. Rebuild with `python3 work/build.py` (run `npm install` in work/engine first) and check with `node work/test/gl.cjs`.\n" +
+  "4. Keep older .typeforge project files opening, and only add fonts or assets you are allowed to redistribute.\n\n" +
+  "My remix idea: [describe what you want to change or add]";
+function remix() {
+  modal(
+    "Remix with AI",
+    '<p class="remixlead">Typeforge is open source under the MIT license. Copy this prompt into Claude or any coding agent to fork the <a href="' +
+      repoUrl + '" target="_blank" rel="noopener">GitHub repo</a> and build your own version.</p>' +
+      '<label class="label" for="remixPrompt">Prompt</label><textarea id="remixPrompt" class="field remixprompt" spellcheck="false">' +
+      esc(remixPrompt) +
+      '</textarea><div class="remixacts"><a class="ghostlink" href="' + repoUrl + '" target="_blank" rel="noopener">' +
+      ic("fork") + 'Fork on GitHub</a><button class="primary" id="copyRemix">' + ic("copy") + "Copy prompt</button></div>",
+  );
+  $(".modal").classList.add("wide");
+  $("#copyRemix").onclick = async () => {
+    const box = $("#remixPrompt");
+    try {
+      await navigator.clipboard.writeText(box.value);
+    } catch {
+      box.select();
+      if (!document.execCommand("copy")) return toast("Select the prompt and copy it");
+    }
+    toast("Prompt copied");
+  };
+}
 function rename() {
   modal(
     "Rename project",
@@ -19598,6 +19632,8 @@ function events() {
   $("#redo").onclick = () => step(true);
   $("#addLayer").onclick = add;
   $("#helpfoot").onclick = help;
+  $("#remix").innerHTML = ic("sparkle") + "<span>Remix with AI</span>";
+  $("#remix").onclick = remix;
   $("#export").onclick = exportUI;
   $("#proj").onclick = (e) =>
     menu(e.currentTarget, [

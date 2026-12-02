@@ -55,6 +55,9 @@ const icons = {
   reset: '<path d="M3 9a9 9 0 1 1 1 9M3 4v6h6"/>',
   orbit: '<circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>',
   shape: '<path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/>',
+  sparkle: '<path d="M11 3.5 12.9 9l5.6 2-5.6 2L11 18.5 9.1 13 3.5 11l5.6-2zM19 3v4M17 5h4"/>',
+  fork: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v1.5A3.5 3.5 0 0 0 9.5 12h5A3.5 3.5 0 0 0 18 8.5V7M12 12v5"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
 };
 function ic(k) {
   return (
@@ -1835,6 +1838,36 @@ function help() {
       "</div>",
   );
 }
+const repoUrl = "https://github.com/vik144/typeforge";
+const remixPrompt =
+  "Fork " + repoUrl + " and help me remix Typeforge, an open-source (MIT) 3D lettering studio that builds to a single offline HTML file.\n\n" +
+  "1. Clone the repo. Read AGENTS.md first: it maps the source files, the build order and the rules for safe changes. AGENT-GUIDE.md documents the project format.\n" +
+  "2. Make changes in work/ only. Never edit outputs/Typeforge.html by hand.\n" +
+  "3. Rebuild with `python3 work/build.py` (run `npm install` in work/engine first) and check with `node work/test/gl.cjs`.\n" +
+  "4. Keep older .typeforge project files opening, and only add fonts or assets you are allowed to redistribute.\n\n" +
+  "My remix idea: [describe what you want to change or add]";
+function remix() {
+  modal(
+    "Remix with AI",
+    '<p class="remixlead">Typeforge is open source under the MIT license. Copy this prompt into Claude or any coding agent to fork the <a href="' +
+      repoUrl + '" target="_blank" rel="noopener">GitHub repo</a> and build your own version.</p>' +
+      '<label class="label" for="remixPrompt">Prompt</label><textarea id="remixPrompt" class="field remixprompt" spellcheck="false">' +
+      esc(remixPrompt) +
+      '</textarea><div class="remixacts"><a class="ghostlink" href="' + repoUrl + '" target="_blank" rel="noopener">' +
+      ic("fork") + 'Fork on GitHub</a><button class="primary" id="copyRemix">' + ic("copy") + "Copy prompt</button></div>",
+  );
+  $(".modal").classList.add("wide");
+  $("#copyRemix").onclick = async () => {
+    const box = $("#remixPrompt");
+    try {
+      await navigator.clipboard.writeText(box.value);
+    } catch {
+      box.select();
+      if (!document.execCommand("copy")) return toast("Select the prompt and copy it");
+    }
+    toast("Prompt copied");
+  };
+}
 function rename() {
   modal(
     "Rename project",
@@ -2047,6 +2080,8 @@ function events() {
   $("#redo").onclick = () => step(true);
   $("#addLayer").onclick = add;
   $("#helpfoot").onclick = help;
+  $("#remix").innerHTML = ic("sparkle") + "<span>Remix with AI</span>";
+  $("#remix").onclick = remix;
   $("#export").onclick = exportUI;
   $("#proj").onclick = (e) =>
     menu(e.currentTarget, [
