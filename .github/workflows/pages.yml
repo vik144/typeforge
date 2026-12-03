@@ -1,0 +1,42 @@
+# Publishes the landing page in site/ and the built app to GitHub Pages:
+#   /                  site/index.html
+#   /app/              outputs/Typeforge.html (the live studio)
+#   /Typeforge.html    the same file, for offline download
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "outputs/Typeforge.html", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site/app
+          cp -R site/. _site/
+          cp outputs/Typeforge.html _site/app/index.html
+          cp outputs/Typeforge.html _site/Typeforge.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
