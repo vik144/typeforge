@@ -209,6 +209,7 @@ footer .right{margin-left:auto;display:flex;gap:20px}
       <p>Change anything in <code>work/</code> and rebuild. <a href="https://github.com/vik144/typeforge/blob/main/AGENTS.md"><code>AGENTS.md</code></a> maps the source and the rules for safe changes. The <b>Remix with AI</b> button in the app copies a prompt that points an agent at it.</p>
 <pre>git clone https://github.com/vik144/typeforge
 cd typeforge
+(cd work/engine &amp;&amp; npm install)
 python3 work/build.py
 <span class="c"># writes outputs/Typeforge.html</span></pre>
     </div>
@@ -230,7 +231,7 @@ node script/forge.cjs render my.json out.png \
   <ul class="ways">
     <li><b>In the browser</b><div><p>Open the studio from this site. Your work autosaves locally.</p><a href="app/">Open the app</a></div></li>
     <li><b>Offline</b><div><p>Download the single file and open it from your disk. No server or network needed.</p><a href="Typeforge.html" download>Download Typeforge.html</a></div></li>
-    <li><b>From source</b><div><p>Clone the repository and build with Python. Node is only needed for the tests and the CLI.</p><a href="https://github.com/vik144/typeforge">github.com/vik144/typeforge</a></div></li>
+    <li><b>From source</b><div><p>Clone the repository, install the engine's npm packages, and build with Python.</p><a href="https://github.com/vik144/typeforge">github.com/vik144/typeforge</a></div></li>
   </ul>
 </section>
 
